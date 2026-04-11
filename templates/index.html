@@ -3,14 +3,33 @@
 <head>
   <meta charset="UTF-8">
   <title>ProductManager</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
-  <h1>Product Manager</h1>
 
+<!-- Шапка -->
+<header class="header">
+  <div class="container">
+
+    <!--Логотип-->
+    <div class="logo">
+      <a href="/">
+        <img src="{{ url_for('static', filename='images/logo.png') }}" alt="logo">
+        <span>PRODUCT MANAGER</span>
+      </a>
+    </div>
+
+  </div>
+
+</header>
+
+<main>
+ <div>
   {% with messages = get_flashed_messages() %}
     {% if messages %}
       {% for message in messages %}
-        <p style="color: red;">{{ message }}</p>
+        <p>{{ message }}</p>
       {% endfor %}
     {% endif %}
   {% endwith %}
@@ -19,23 +38,30 @@
       <input type="text" name="name" placeholder="Назва" required>
       <input type="number" name="price" placeholder="Ціна" required>
       <input type="text" name="category" placeholder="Категорія" required>
+
       <button type="submit">Додати</button>
   </form>
 
-  <hr>
+  <!--
+  select - випадаючий список
+  option - пункт списку
+
+  value - значення, яке отримає сервер
+  selected - обраний пункт зі списку по замовчуванню
+  -->
 
   <form method="GET">
     <select name="category">
-      <option value="all" {% if selected_category == 'all' %}selected{% endif %}>Всі категорії</option>
+      <option value="all" {% if choice_category=='all' %} selected {% endif %}>All</option>
 
-      {% for cat in categories %}
-        <option value="{{ cat }}" {% if selected_category == cat %}selected{% endif %}>
-            {{ cat.capitalize() }}
+      {% for row in categories %}
+        <option value="{{ row.category }}" {% if choice_category==row.category %} selected {% endif %} >
+          {{ row.category.title() }}
         </option>
       {% endfor %}
-
     </select>
-    <button type="submit">Застосувати фільтр</button>
+
+    <button type="submit">Застосувати</button>
   </form>
 
   <h3>Товари:</h3>
@@ -43,10 +69,10 @@
   <table border="1px" cellpadding="5px">
       <thead>
           <tr>
-              <th>Name</th>
-              <th>Price</th>
-              <th>Category</th>
-              <th>Action</th>
+              <td>Name</td>
+              <td>Price</td>
+              <td>Category</td>
+              <td>Action</td>
           </tr>
       </thead>
       <tbody>
@@ -56,9 +82,12 @@
             <td>{{ item['price'] }}</td>
             <td>{{ item['category'] }}</td>
             <td>
+
+              <!-- loop.index - повертає порядковий номер ітерації (повторення) -->
               <a href="{{ url_for('delete', index=loop.index0) }}">
-                <button type="button">Delete</button>
+                <button type="submit">Delete</button>
               </a>
+
             </td>
           </tr>
         {% endfor %}
