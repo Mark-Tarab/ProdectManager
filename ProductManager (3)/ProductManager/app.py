@@ -1,6 +1,7 @@
 from flask import Flask, render_template, request, redirect, url_for, flash
 from models import init_db
 from action_db import *
+from action_db import delete_product_by_name
 
 app = Flask(__name__)
 app.secret_key = '123'
@@ -39,9 +40,10 @@ def index():
                            choice_category=choice_category)
 
 
-@app.route('/delete/<index>')
-def delete(index):
-    print(index)
+@app.route('/delete/<string:product_name>', methods=['POST'])
+def delete_product(product_name):
+    delete_product_by_name(product_name)
+    return redirect(url_for('index'))
 
 
 app.run(debug=True)

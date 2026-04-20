@@ -3,29 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <title>ProductManager</title>
-
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
+  <h1>Product Manager</h1>
 
-<!-- Шапка -->
-<header class="header">
-  <div class="container">
-
-    <!--Логотип-->
-    <div class="logo">
-      <a href="/">
-        <img src="{{ url_for('static', filename='images/logo.png') }}" alt="logo">
-        <span>PRODUCT MANAGER</span>
-      </a>
-    </div>
-
-  </div>
-
-</header>
-
-<main>
- <div>
   {% with messages = get_flashed_messages() %}
     {% if messages %}
       {% for message in messages %}
