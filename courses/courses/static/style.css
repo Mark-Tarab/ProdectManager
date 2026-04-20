@@ -1,0 +1,47 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f8;
+    text-align: center;
+    padding: 40px;
+}
+
+h1 {
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+p {
+    font-size: 16px;
+    margin-bottom: 30px;
+}
+
+.courses {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+}
+
+.course {
+    background-color: white;
+    width: 250px;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.course img {
+    width: 80px;
+    margin-bottom: 15px;
+}
+
+button {
+    background-color: #3a3a3a;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #219150;
+}
