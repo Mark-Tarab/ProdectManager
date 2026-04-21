@@ -1,5 +1,4 @@
 from models import Product
-import sqlite3
 
 # отримання
 def get_all_products():
@@ -25,13 +24,5 @@ def add_product(name: str, price: float, category: str):
 
 # видалення
 def delete_product_by_name(product_name):
-    try:
-        conn = sqlite3.connect('db.sqlite')
-        cursor = conn.cursor()
-        cursor.execute("DELETE FROM products WHERE name = ?", (product_name,))
-        conn.commit()
-        conn.close()
-        return True
-    except sqlite3.Error as e:
-        print(f"Помилка при видаленні: {e}")
-        return False
+    query = Product.delete().where(Product.name == product_name)
+    return query.execute()
